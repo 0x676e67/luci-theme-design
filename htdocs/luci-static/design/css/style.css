@@ -1,5 +1,5 @@
 /**
- *  Neobird is a clean HTML5 theme for LuCI. It is based on luci-theme-material
+ *  Design is a clean HTML5 theme for LuCI. It is based on luci-theme-material and luci-theme-neobird
  *
  *  luci-theme-material
  *      Copyright 2015 Lutty Yang <lutty@wcan.in>
@@ -42,8 +42,11 @@
     --progressbarColor: #c8c8c8;
     --progressbar: #51c291;
     --progressbartxtColor: #fff;
-    --logo: url('/luci-static/neobird/images/logo.png');
-    --mlogo: url('/luci-static/neobird/images/mlogo.png');
+    /* --logo: url('/luci-static/design/images/logo.png');
+    --mlogo: url('/luci-static/design/images/mlogo.png'); */
+    --logo_color: #c15181;
+    --alertColor: #000000;
+    --alertBackground: rgb(230 230 230);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -78,8 +81,11 @@
     --progressbarColor: #6d6d6d;
     --progressbar: #51c291;
     --progressbartxtColor: #fefefe;
-    --logo: url('/luci-static/neobird/images/logod.png');
-    --mlogo: url('/luci-static/neobird/images/mlogod.png');
+    /* --logo: url('/luci-static/design/images/logod.png');
+    --mlogo: url('/luci-static/design/images/mlogod.png'); */
+    --logo_color: #fefefe;
+    --alertColor: #ffffff;
+    --alertBackground: rgb(30 30 30);
   }
 }
 
@@ -95,13 +101,21 @@
 }
 
 @font-face {
-  font-family: 'neobird';
+  font-family: 'design';
   src: url('');
   src: url('?#iefix') format('embedded-opentype'),
   url('../fonts/iconfont.woff2') format('woff2'),
   url('../fonts/iconfont.woff') format('woff'),
   url('../fonts/iconfont.ttf') format('truetype'),
   url('#iconfont') format('svg');
+}
+
+@font-face{
+    font-family: 'Cocon-Regular-Font';
+    src : url('../fonts/Cocon-Regular-Font.otf') format('opentype');
+}
+div{
+    font-family: 'HYk2gj';
 }
 
 
@@ -172,7 +186,7 @@ input {
     height: 2.8rem;
     line-height: 2.8rem;
     max-width: 550px;
-    }
+    
 }
 
 select:not([multiple="multiple"]):focus,
@@ -211,7 +225,7 @@ code {
     color: #0099CC;
 }
 
-img[src*="/images/logo.png"]
+/* img[src*="/images/logo.png"]
     {
     height: 60px;
     background-image: var(--logo);
@@ -222,7 +236,7 @@ img[src*="/images/logo.png"]
     background-position-x: 10px;
     background-position-y: 10px;
     background-color: var(--mainleftbgColor);
-}
+} */
 
 abbr {
     text-decoration: underline;
@@ -254,7 +268,7 @@ header {
     background-color: var(--bgwhite);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
     transition: box-shadow .2s;
-    height: 50px;
+    height: 55px;
     float: left;
     position: fixed;
     z-index: 101;
@@ -349,7 +363,7 @@ p#aliyundrive-webdav_status b {
 
 .node-services-vssr .status-bar {
 	bottom: 50px;
-    display: none;
+    /* display: none; */
 }
 
 .node-services-vssr .ssr-button {
@@ -410,6 +424,8 @@ img[src*="/luci-static/resources/icons/port_down.png"] {
     width: 0;
 }
 
+#wan4_i img[src*="/luci-static/resources/icons/ethernet.png"],
+#wan6_i img[src*="/luci-static/resources/icons/ethernet.png"],
 img[src*="/luci-static/resources/icons/ethernet.png"] {
     background-image: url(../images/ethernet.png);
     background-size: 32px 32px;
@@ -418,7 +434,27 @@ img[src*="/luci-static/resources/icons/ethernet.png"] {
     padding: 0 0 0 32px;
     width: 0;
 }
+#cbi-network-lan-ifname_multi img[src*="/luci-static/resources/icons/ethernet.png"],
+#cbi-network-1-_ifname img[src*="/luci-static/resources/icons/ethernet.png"],
+.ifacebadge img[src*="/luci-static/resources/icons/ethernet.png"],
+li img[src*="/luci-static/resources/icons/ethernet.png"]
+ {
+    background-size: 16px 16px;
+    height: 16px;
+    width: 16px;
+    padding: 0 0 0 16px;
+}
+#__status-ifc-signal img[src*="/luci-static/resources/icons/ethernet.png"]
+{
+    background-size: 32px 32px!important;
+    height: 32px !important;
+    width: 32px!important;
+    padding: 0 0 0 32px!important;
+    width: 0;
+}
 
+#wan4_i img[src*="/luci-static/resources/icons/ethernet_disabled.png"],
+#wan6_i img[src*="/luci-static/resources/icons/ethernet_disabled.png"],
 img[src*="/luci-static/resources/icons/ethernet_disabled.png"] {
     background-image: url(../images/ethernet_disabled.png);
     background-size: 32px 32px;
@@ -427,25 +463,262 @@ img[src*="/luci-static/resources/icons/ethernet_disabled.png"] {
     padding: 0 0 0 32px;
     width: 0;
 }
-#cbi-network-lan-ifname_multi img[src*="/luci-static/resources/icons/ethernet.png"],
-#cbi-network-1-_ifname img[src*="/luci-static/resources/icons/ethernet.png"],
-.ifacebadge img[src*="/luci-static/resources/icons/ethernet.png"]
- {
-    background-size: 16px 16px;
-    height: 16px;
-    width: 16px;
-    padding: 0 0 0 16px;
-}
 #cbi-network-lan-ifname_multi img[src*="/luci-static/resources/icons/ethernet_disabled.png"],
 #cbi-network-1-_ifname img[src*="/luci-static/resources/icons/ethernet_disabled.png"],
-.ifacebadge img[src*="/luci-static/resources/icons/ethernet_disabled.png"]
- {
+.ifacebadge img[src*="/luci-static/resources/icons/ethernet_disabled.png"],
+li img[src*="/luci-static/resources/icons/ethernet_disabled.png"]
+{
     background-size: 16px 16px;
     height: 16px;
     width: 16px;
     padding: 0 0 0 16px;
 }
+#__status-ifc-signal img[src*="/luci-static/resources/icons/ethernet_disabled.png"]
+{
+    background-size: 32px 32px!important;
+    height: 32px !important;
+    width: 32px!important;
+    padding: 0 0 0 32px!important;
+    width: 0;
+}
 
+#wan4_i img[src*="/luci-static/resources/icons/wifi.png"],
+#wan6_i img[src*="/luci-static/resources/icons/wifi.png"],
+img[src*="/luci-static/resources/icons/wifi.png"] {
+    background-image: url(../images/wifi.png);
+    background-size: 32px 32px;
+    height: 32px;
+    width: 32px;
+    padding: 0 0 0 32px;
+    width: 0;
+}
+#cbi-network-lan-ifname_multi img[src*="/luci-static/resources/icons/wifi.png"],
+#cbi-network-1-_ifname img[src*="/luci-static/resources/icons/wifi.png"],
+.ifacebadge img[src*="/luci-static/resources/icons/wifi.png"],
+li img[src*="/luci-static/resources/icons/wifi.png"]
+{
+    background-size: 16px 16px;
+    height: 16px;
+    width: 16px;
+    padding: 0 0 0 16px;
+}
+#__status-ifc-signal img[src*="/luci-static/resources/icons/wifi.png"]
+{
+    background-size: 32px 32px!important;
+    height: 32px !important;
+    width: 32px!important;
+    padding: 0 0 0 32px!important;
+    width: 0;
+}
+
+#wan4_i img[src*="/luci-static/resources/icons/wifi_disabled.png"],
+#wan6_i img[src*="/luci-static/resources/icons/wifi_disabled.png"],
+img[src*="/luci-static/resources/icons/wifi_disabled.png"] {
+    background-image: url(../images/wifi_disabled.png);
+    background-size: 32px 32px;
+    height: 32px;
+    width: 32px;
+    padding: 0 0 0 32px;
+    width: 0;
+}
+#cbi-network-lan-ifname_multi img[src*="/luci-static/resources/icons/wifi_disabled.png"],
+#cbi-network-1-_ifname img[src*="/luci-static/resources/icons/wifi_disabled.png"],
+.ifacebadge img[src*="/luci-static/resources/icons/wifi_disabled.png"],
+li img[src*="/luci-static/resources/icons/wifi_disabled.png"]
+{
+    background-size: 16px 16px;
+    height: 16px;
+    width: 16px;
+    padding: 0 0 0 16px;
+}
+#__status-ifc-signal img[src*="/luci-static/resources/icons/wifi_disabled.png"]
+{
+    background-size: 32px 32px!important;
+    height: 32px !important;
+    width: 32px!important;
+    padding: 0 0 0 32px!important;
+    width: 0;
+}
+
+#wan4_i img[src*="/luci-static/resources/icons/vlan.png"],
+#wan6_i img[src*="/luci-static/resources/icons/vlan.png"],
+img[src*="/luci-static/resources/icons/vlan.png"] {
+    background-image: url(../images/vlan.png);
+    background-size: 32px 32px;
+    height: 32px;
+    width: 32px;
+    padding: 0 0 0 32px;
+    width: 0;
+}
+.ifacebadge img[src*="/luci-static/resources/icons/vlan.png"],
+li img[src*="/luci-static/resources/icons/vlan.png"]
+{
+    background-size: 16px 16px;
+    height: 16px;
+    width: 16px;
+    padding: 0 0 0 16px;
+}
+#__status-ifc-signal img[src*="/luci-static/resources/icons/vlan.png"]
+{
+    background-size: 32px 32px!important;
+    height: 32px !important;
+    width: 32px!important;
+    padding: 0 0 0 32px!important;
+    width: 0;
+}
+
+#wan4_i img[src*="/luci-static/resources/icons/vlan_disabled.png"],
+#wan6_i img[src*="/luci-static/resources/icons/vlan_disabled.png"],
+img[src*="/luci-static/resources/icons/vlan_disabled.png"] {
+    background-image: url(../images/vlan_disabled.png);
+    background-size: 32px 32px;
+    height: 32px;
+    width: 32px;
+    padding: 0 0 0 32px;
+    width: 0;
+}
+.ifacebadge img[src*="/luci-static/resources/icons/vlan_disabled.png"],
+li img[src*="/luci-static/resources/icons/vlan_disabled.png"]
+{
+    background-size: 16px 16px;
+    height: 16px;
+    width: 16px;
+    padding: 0 0 0 16px;
+}
+#__status-ifc-signal img[src*="/luci-static/resources/icons/vlan_disabled.png"]
+{
+    background-size: 32px 32px!important;
+    height: 32px !important;
+    width: 32px!important;
+    padding: 0 0 0 32px!important;
+    width: 0;
+}
+
+#wan4_i img[src*="/luci-static/resources/icons/bridge.png"],
+#wan6_i img[src*="/luci-static/resources/icons/bridge.png"],
+img[src*="/luci-static/resources/icons/bridge.png"] {
+    background-image: url(../images/bridge.png);
+    background-size: 32px 32px;
+    height: 32px;
+    width: 32px;
+    padding: 0 0 0 32px;
+    width: 0;
+}
+.ifacebadge img[src*="/luci-static/resources/icons/bridge.png"],
+li img[src*="/luci-static/resources/icons/bridge.png"] {
+    background-image: url(../images/bridge.png);
+    background-size: 16px 16px;
+    height: 16px;
+    width: 16px;
+    padding: 0 0 0 16px;
+    width: 0;
+}
+#__status-ifc-signal img[src*="/luci-static/resources/icons/bridge.png"]
+{
+    background-size: 32px 32px!important;
+    height: 32px !important;
+    width: 32px!important;
+    padding: 0 0 0 32px!important;
+    width: 0;
+}
+
+#wan4_i img[src*="/luci-static/resources/icons/bridge_disabled.png"],
+#wan6_i img[src*="/luci-static/resources/icons/bridge_disabled.png"],
+img[src*="/luci-static/resources/icons/bridge_disabled.png"] {
+    background-image: url(../images/bridge_disabled.png);
+    background-size: 32px 32px;
+    height: 32px;
+    width: 32px;
+    padding: 0 0 0 32px;
+    width: 0;
+}
+.ifacebadge img[src*="/luci-static/resources/icons/bridge_disabled.png"],
+li img[src*="/luci-static/resources/icons/bridge_disabled.png"] {
+    background-image: url(../images/bridge_disabled.png);
+    background-size: 16px 16px;
+    height: 16px;
+    width: 16px;
+    padding: 0 0 0 16px;
+    width: 0;
+}
+#__status-ifc-signal img[src*="/luci-static/resources/icons/bridge_disabled.png"]
+{
+    background-size: 32px 32px!important;
+    height: 32px !important;
+    width: 32px!important;
+    padding: 0 0 0 32px!important;
+    width: 0;
+}
+
+#wan4_i img[src*="/luci-static/resources/icons/tunnel.png"],
+#wan6_i img[src*="/luci-static/resources/icons/tunnel.png"],
+img[src*="/luci-static/resources/icons/tunnel.png"] {
+    background-image: url(../images/tunnel.png);
+    background-size: 32px 32px;
+    height: 32px;
+    width: 32px;
+    padding: 0 0 0 32px;
+    width: 0;
+}
+.ifacebadge img[src*="/luci-static/resources/icons/tunnel.png"],
+li img[src*="/luci-static/resources/icons/tunnel.png"]
+{
+    background-size: 16px 16px;
+    height: 16px;
+    width: 16px;
+    padding: 0 0 0 16px;
+}
+#__status-ifc-signal img[src*="/luci-static/resources/icons/tunnel.png"]
+{
+    background-size: 32px 32px!important;
+    height: 32px !important;
+    width: 32px!important;
+    padding: 0 0 0 32px!important;
+    width: 0;
+}
+
+#wan4_i img[src*="/luci-static/resources/icons/tunnel_disabled.png"],
+#wan6_i img[src*="/luci-static/resources/icons/tunnel_disabled.png"],
+img[src*="/luci-static/resources/icons/tunnel_disabled.png"] {
+    background-image: url(../images/tunnel_disabled.png);
+    background-size: 32px 32px;
+    height: 32px;
+    width: 32px;
+    padding: 0 0 0 32px;
+    width: 0;
+}
+.ifacebadge img[src*="/luci-static/resources/icons/tunnel_disabled.png"],
+li img[src*="/luci-static/resources/icons/tunnel_disabled.png"]
+{
+    background-size: 16px 16px;
+    height: 16px;
+    width: 16px;
+    padding: 0 0 0 16px;
+}
+#__status-ifc-signal img[src*="/luci-static/resources/icons/tunnel_disabled.png"]
+{
+    background-size: 32px 32px!important;
+    height: 32px !important;
+    width: 32px!important;
+    padding: 0 0 0 32px!important;
+    width: 0;
+}
+
+img[src*="/luci-static/resources/icons/wifi_big.png"] {
+    background-image: url(../images/wifi_big.png);
+    background-size: 64px 64px;
+    height: 64px;
+    padding: 0 0 0 64px;
+    width: 0;
+}
+
+img[src*="/luci-static/resources/icons/wifi_big_disabled.png"] {
+    background-image: url(../images/wifi_big_disabled.png);
+    background-size: 64px 64px;
+    height: 64px;
+    padding: 0 0 0 64px;
+    width: 0;
+}
 
 img[src*="/luci-static/resources/icons/loading.gif"] {
     background-image: url(../images/loading.gif);
@@ -453,16 +726,6 @@ img[src*="/luci-static/resources/icons/loading.gif"] {
     height: 20px;
     width: 20px;
     padding: 0 0 0 20px;
-    width: 0;
-}
-
-
-img[src*="/luci-static/resources/icons/bridge.png"] {
-    background-image: url(../images/bridge.png);
-    background-size: 16px 16px;
-    height: 16px;
-    width: 16px;
-    padding: 0 0 0 16px;
     width: 0;
 }
 
@@ -508,7 +771,7 @@ img[src*="/luci-static/resources/cbi/reload.gif"] {
 
 
 .myIcon{
-    font-family: "neobird" !important;
+    font-family: "design" !important;
     font-style: normal !important;
     font-variant: normal !important;
     text-transform: none !important;
@@ -650,24 +913,25 @@ padding:0;
 }
 
 header > .container > .brand {
-    font-size: 32px;
+    font-size: 25px;
+    font-family: "Cocon-Regular-Font";
     /*font-weight:bold;*/
     line-height:60px;
     /*color: white;*/
-    color:rgb(111,42,142);
+    color: var(--logo_color);
     cursor: default;
     /*background: #51c291;*/
     display:block;
     width:17rem;
-    padding-right: 10px;
+    /* padding-left: 30px; */
     height:60px;
     text-align:center;
     float:left;
     font-weight:900;
-    letter-spacing:3px;
+    letter-spacing:1px;
 }
 header > .container > a[class="brand"]:after {
-    content:"鎼达拷";
+    content:"";
     font-size:14px;
     font-family:Tahoma;
     position: absolute;
@@ -705,7 +969,8 @@ header > .container > .brand-hostname {
     min-width: inherit;
     overflow: auto;
     border-radius: 10px;
-    background-color: #FFF;
+    color: var(--alertColor);
+    background-color: var(--alertBackground);
 }
 
 .errorbox {
@@ -792,7 +1057,7 @@ p#shadowsocksr_status {
     left:-10px;
     top: 1px;
     position: relative;
-    font-family: "neobird" !important;
+    font-family: "design" !important;
     font-weight: bold !important;
     text-transform: none !important;
     speak: none;
@@ -910,7 +1175,7 @@ p#shadowsocksr_status {
     padding: 8px 0px 8px 25px;
 }
 .main > .main-left > .nav > .slide > .slide-menu > li > a:after{
-    font-family: "neobird" !important;
+    font-family: "design" !important;
     font-style: normal !important;
     font-variant: normal !important;
     content: "\eb03";
@@ -1151,7 +1416,7 @@ fieldset > table > tbody > tr:nth-of-type(odd) {
 
 /* fix node-network-network */
 
-#cbi-network-lan-__status table {
+/* #cbi-network-lan-__status table {
     width: auto;
 }
 
@@ -1163,8 +1428,33 @@ fieldset > table > tbody > tr:nth-of-type(odd) {
 #cbi-network-lan-__status table td small {
     font-size: 11px;
     white-space: nowrap;
+} */
+
+div [id*="cbi-network-"] [id*="-__status"] table {
+    width: auto;
 }
 
+div [id*="cbi-network-"] [id*="-__status"] table td {
+    width: 0;
+    padding: 0;
+
+}
+div [id*="cbi-network-"] [id*="-__status"] table td small {
+    width: auto;
+}
+
+div [id*="cbi-wireless"] [id*="-__status"] table {
+    width: auto;
+}
+
+div [id*="cbi-wireless"] [id*="-__status"] table td {
+    width: 0;
+    padding: 0;
+
+}
+div [id*="cbi-wireless"] [id*="-__status"] table td small {
+    width: auto;
+}
 
 /* fix node-status-routes */
 
@@ -1200,60 +1490,6 @@ div#container\.nlbw\.traffic {
 
 td#__status-ifc-signal {
     width: 60px !important;
-}
-
-td#__status-ifc-signal img[src*="/luci-static/resources/icons/bridge.png"] {
-    background-image: url(../images/bridge.png);
-    background-size: 32px 32px;
-    height: 32px !important;
-    width: 32px !important;
-    padding: 0 0 0 32px;
-    width: 0;
-}
-
-td#__status-ifc-signal img[src*="/luci-static/resources/icons/wifi.png"] {
-    background-image: url(../images/wifi.png);
-    background-size: 32px 32px;
-    height: 32px !important;
-    width: 32px !important;
-    padding: 0 0 0 32px;
-    width: 0;
-}
-
-td#__status-ifc-signal img[src*="/luci-static/resources/icons/wifi_disabled.png"] {
-    background-image: url(../images/wifi_disabled.png);
-    background-size: 32px 32px;
-    height: 32px !important;
-    width: 32px !important;
-    padding: 0 0 0 32px;
-    width: 0;
-}
-
-td#__status-ifc-signal img[src*="/luci-static/resources/icons/vlan.png"] {
-    background-image: url(../images/vlan.png);
-    background-size: 32px 32px;
-    height: 32px !important;
-    width: 32px !important;
-    padding: 0 0 0 32px;
-    width: 0;
-}
-
-td#__status-ifc-signal img[src*="/luci-static/resources/icons/vlan_disabled.png"] {
-    background-image: url(../images/vlan_disabled.png);
-    background-size: 32px 32px;
-    height: 32px !important;
-    width: 32px !important;
-    padding: 0 0 0 32px;
-    width: 0;
-}
-
-td#__status-ifc-signal img[src*="/luci-static/resources/icons/tunnel.png"] {
-    background-image: url(../images/tunnel.png);
-    background-size: 32px 32px;
-    height: 32px !important;
-    width: 32px !important;
-    padding: 0 0 0 32px;
-    width: 0;
 }
 
 /* button style */
@@ -1780,6 +2016,7 @@ width:50px !important;
 }
 .ifacebox-body small {
     font-size:0.8rem !important;
+    padding: 5px
 }
 
 .ifacebox-body strong {
@@ -1867,12 +2104,12 @@ header > .container > .pull-right > * {
 }
 
 #xhr_poll_status > .label.success {
-    padding: 3px 10px;
+    padding: 10px 10px;
     border-radius: 20px;
 }
 
 #xhr_poll_status_off {
-    padding: 3px 10px;
+    padding: 10px 10px;
     border-radius: 20px;
 }
 
@@ -1897,7 +2134,7 @@ header > .container > .pull-right > * {
 
 #refresh_on, #refresh_off {
     font-size: 1.5rem;
-    font-family: neobird;
+    font-family: design;
 }
 
 #refresh_on {
@@ -1986,13 +2223,13 @@ header > .container > .pull-right > * {
     justify-content: center;
 }
 
-.node-main-login > .main .container {
+/* .node-main-login > .main .container {
     background-image: var(--logo);
     background-repeat: no-repeat;
     background-size: 300px auto;
     width: 300px;
     padding: 80px 0 0 0;
-}
+} */
 
 .node-main-login > .main form > div:nth-last-child(1) {
 }
@@ -2154,14 +2391,13 @@ header > .container > .pull-right > * {
 #container\.nlbw\.ipv6 th,
 #container\.nlbw\.ipv6 td, 
 #container\.nlbw\.export th, 
-#container\.nlbw\.export td, 
- {
+#container\.nlbw\.export td {
     padding: 3px;
     border-top: none;
     border-left: #ccc 1px solid;
     border-right: #ccc 1px solid;
     border-bottom: #ccc 1px solid;
-}
+ }
 
 .cbi-tabmenu + .cbi-section ul {
     text-align: left;
@@ -2310,20 +2546,20 @@ body.lang_pl.node-main-login .cbi-value-title {
     }
 
     img[src*="/luci-static/resources/cbi/add.gif"] {
-        right: 70px;
+        right: 55px;
         display: block;
         position: absolute;
         margin-top: -34px;
     }
     img[src*="/luci-static/resources/cbi/remove.gif"] {
-        right: 70px;
+        right: 55px;
         display: block;
         position: absolute;
         margin-top: -34px;
     }
 
     img[src*="/luci-static/resources/cbi/reload.gif"] {
-        right: 70px;
+        right: 55px;
         display: block;
         position: absolute;
         margin-top: -34px;
@@ -2332,7 +2568,7 @@ body.lang_pl.node-main-login .cbi-value-title {
 
 @media screen and (max-width: 992px) {
 
-    img[src*="/images/logo.png"] {
+    /* img[src*="/images/logo.png"] {
     background-color: var(--mainleftbgColor);
     height: 50px;
     background-image: var(--mlogo);
@@ -2342,7 +2578,7 @@ body.lang_pl.node-main-login .cbi-value-title {
     width: 0;
     margin: 0;
     background-position: 0;
-    }
+    } */
 
     .main-left {
         width: 0;
@@ -2361,12 +2597,16 @@ body.lang_pl.node-main-login .cbi-value-title {
         position: absolute;
         width: 300px;
         height: 50px;
+        padding: 17px 27px;
     }
 
     .showSide:before {
         content: "\e20e";
         font-size: 1.7rem;
-        display: none;
+    }
+
+    #maincontent > .container {
+        margin: 20px 20px;
     }
 
     .node-main-login .showSide {
@@ -2402,27 +2642,27 @@ body.lang_pl.node-main-login .cbi-value-title {
     }
 
     img[src*="/luci-static/resources/cbi/add.gif"] {
-        right: 70px;
+        right: 45px;
         display: block;
         position: absolute;
         margin-top: -34px;
     }
     img[src*="/luci-static/resources/cbi/remove.gif"] {
-        right: 70px;
+        right: 45px;
         display: block;
         position: absolute;
         margin-top: -34px;
     }
 
     img[src*="/luci-static/resources/cbi/reload.gif"] {
-        right: 70px;
+        right: 45px;
         display: block;
         position: absolute;
         margin-top: -34px;
     }
 }
 
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 370px) {
 
     fieldset {
     /* overflow-x: auto; */
@@ -2438,14 +2678,14 @@ body.lang_pl.node-main-login .cbi-value-title {
     }
 
     header {
-        height: 45px;
+        height: 55px;
     }
 
     h3 {
         padding: 0 10px 10px 10px;
     }
 
-    img[src*="/images/logo.png"]
+    /* img[src*="/images/logo.png"]
     {    
     height: 45px;
     background-image: var(--mlogo);
@@ -2455,7 +2695,7 @@ body.lang_pl.node-main-login .cbi-value-title {
     width: 0;
     margin: 0;
     background-position: 0;
-    }
+    } */
 
     .showSide {
         height: 45px;
@@ -2602,14 +2842,11 @@ body.lang_pl.node-main-login .cbi-value-title {
         margin: 0;
     }
 
-    #cbi-samba-cfg010f89-_tmpl .cbi-value-title,
-     {
+    #cbi-samba-cfg010f89-_tmpl .cbi-value-title{
         width: 15%;
 
     }
-     #cbi-samba-cfg010f89-_tmpl .cbi-value-field,
-
-      {
+     #cbi-samba-cfg010f89-_tmpl .cbi-value-field{
         width: 95%;        
     }
 }
@@ -2640,4 +2877,13 @@ body.lang_pl.node-main-login .cbi-value-title {
     #cbi-vssr-servers .cbi-page-actions {
         padding-bottom: 10px !important;
     }
+
+    #maincontent > .container {
+        margin: 20px 20px;
+    }
+}
+
+/* fix http://192.168.2.1/cgi-bin/luci/admin/nlbw/usage */
+#intervalSelect {
+    height: 40px !important;
 }

@@ -171,6 +171,7 @@
                 width: "20rem"
             }, "fast");
             $(".main-right").css("overflow-y", "hidden");
+            $(".showSide").css("display", "none");
             showSide = true;
         }
     });
@@ -184,11 +185,13 @@
                 width: "0"
             }, "fast");
             $(".main-right").css("overflow-y", "auto");
+            $(".showSide").css("display", "");
         }
     });
 
     $(window).resize(function () {
         if ($(window).width() > 921) {
+            $(".showSide").css("display", "");
             $(".main-left").css("width", "");
             $(".darkMask").stop(true);
             $(".darkMask").css("display", "none");
