@@ -63,5 +63,4 @@ make V=s
 <img src="./preview/light.png"/> 
 <img src="./preview/home.png"/>
 <img src="./preview/sidebar.png"/>
-<img src="./preview/iface1.png"/>
 
